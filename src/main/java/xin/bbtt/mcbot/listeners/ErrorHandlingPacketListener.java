@@ -53,7 +53,7 @@ public class ErrorHandlingPacketListener extends SessionAdapter {
         } catch (IllegalArgumentException e) {
             // 捕获Collection is empty异常
             if (e.getMessage().contains("Collection is empty")) {
-                log.warn("Received packet with empty collection, ignoring: {}", e.getMessage());
+                log.debug("Received packet with empty collection, ignoring: {}", e.getMessage());
             } else {
                 // 其他IllegalArgumentException仍然抛出
                 throw e;
@@ -84,7 +84,7 @@ public class ErrorHandlingPacketListener extends SessionAdapter {
         }
         if (cause instanceof IllegalArgumentException e) {
             if (e.getMessage().contains("Collection is empty")) {
-                log.warn("Caught packet with empty collection, ignoring: {}", e.getMessage());
+                log.debug("Caught packet with empty collection, ignoring: {}", e.getMessage());
                 
                 // 抑制错误，防止会话断开
                 event.setSuppress(true);
@@ -109,7 +109,7 @@ public class ErrorHandlingPacketListener extends SessionAdapter {
             }
             if (cause1 instanceof IllegalArgumentException e) {
                 if (e.getMessage().contains("Collection is empty")) {
-                    log.warn("Caught packet with empty collection, ignoring: {}", e.getMessage());
+                    log.debug("Caught packet with empty collection, ignoring: {}", e.getMessage());
                     
                     // 抑制错误，防止会话断开
                     event.setSuppress(true);

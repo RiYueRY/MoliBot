@@ -25,7 +25,7 @@ import xin.bbtt.mcbot.eventListeners.PublicChatMessageListener;
 import xin.bbtt.mcbot.plugin.Plugin;
 import xin.bbtt.mcbot.listeners.*;
 
-public class XinbotPlugin implements Plugin {
+public class MoliBotPlugin implements Plugin {
 
     @Override
     public void onLoad() {

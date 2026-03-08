@@ -89,7 +89,7 @@ public class Bot {
 
     public void init(BotConfig config) {
         this.config = config;
-        this.pluginManager.loadPlugin(new XinbotPlugin());
+        this.pluginManager.loadPlugin(new MoliBotPlugin());
         this.pluginManager.loadPlugins(this.config.getConfigData().getPlugin().getDirectory());
     }
 

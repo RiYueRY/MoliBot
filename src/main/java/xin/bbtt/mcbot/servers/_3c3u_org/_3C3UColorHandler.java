@@ -163,7 +163,7 @@ public class _3C3UColorHandler {
         
         while (colorMatcher.find()) {
             String colorCode = colorMatcher.group();
-            log.info("[3C3U] Found color pattern: {}", colorCode);
+            log.debug("[3C3U] Found color pattern: {}", colorCode);
         }
     }
 }

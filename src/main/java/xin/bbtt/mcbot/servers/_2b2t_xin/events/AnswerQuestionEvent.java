@@ -15,16 +15,29 @@
  *   along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package xin.bbtt.mcbot.events;
+package xin.bbtt.mcbot.servers._2b2t_xin.events;
 
+import lombok.Getter;
+import lombok.Setter;
 import xin.bbtt.mcbot.event.Event;
 import xin.bbtt.mcbot.event.HandlerList;
 import xin.bbtt.mcbot.event.HasDefaultAction;
 
-public class ClickJoinItemEvent extends Event implements HasDefaultAction {
+public class AnswerQuestionEvent extends Event implements HasDefaultAction {
     private static final HandlerList HANDLERS = new HandlerList();
+    @Getter
+    private final String question;
+    @Getter
+    @Setter
+    private String answer;
+
 
     private boolean cancelDefault;
+
+    public AnswerQuestionEvent(String question, String answer) {
+        this.question = question;
+        this.answer = answer;
+    }
 
     @Override public boolean isDefaultActionCancelled() { return cancelDefault; }
     @Override public void setDefaultActionCancelled(boolean c) { this.cancelDefault = c; }

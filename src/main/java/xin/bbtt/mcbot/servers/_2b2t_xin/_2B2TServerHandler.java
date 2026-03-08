@@ -100,7 +100,7 @@ public class _2B2TServerHandler implements ServerHandler {
 
         if (!matcher.find()) return;
         String answer = matcher.group(1);
-        xin.bbtt.mcbot.events.AnswerQuestionEvent answerQuestionEvent = new xin.bbtt.mcbot.events.AnswerQuestionEvent(question, answer);
+        xin.bbtt.mcbot.servers._2b2t_xin.events.AnswerQuestionEvent answerQuestionEvent = new xin.bbtt.mcbot.servers._2b2t_xin.events.AnswerQuestionEvent(question, answer);
 
         if (!answerQuestionEvent.isDefaultActionCancelled())
             xin.bbtt.mcbot.Bot.Instance.sendChatMessage(answerQuestionEvent.getAnswer());
@@ -137,7 +137,7 @@ public class _2B2TServerHandler implements ServerHandler {
             if (!itemStack.toString().contains("Game") && !itemStack.toString().contains("戏") && !itemStack.toString().contains("队") && !itemStack.toString().contains("入")) continue;
             it.unimi.dsi.fastutil.ints.Int2ObjectMap<org.geysermc.mcprotocollib.protocol.data.game.item.ItemStack> changedSlots = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
             changedSlots.put(slot, null);
-            xin.bbtt.mcbot.events.ClickJoinItemEvent clickJoinItemEvent = new xin.bbtt.mcbot.events.ClickJoinItemEvent();
+            xin.bbtt.mcbot.servers._2b2t_xin.events.ClickJoinItemEvent clickJoinItemEvent = new xin.bbtt.mcbot.servers._2b2t_xin.events.ClickJoinItemEvent();
             xin.bbtt.mcbot.Bot.Instance.getPluginManager().events().callEvent(clickJoinItemEvent);
             if (clickJoinItemEvent.isDefaultActionCancelled()) return;
             session.send(new org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.inventory.ServerboundContainerClickPacket(

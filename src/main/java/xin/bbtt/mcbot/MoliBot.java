@@ -33,10 +33,10 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 
 
-public class Xinbot {
-    private static final Logger log = LoggerFactory.getLogger(Xinbot.class.getSimpleName());
+public class MoliBot {
+    private static final Logger log = LoggerFactory.getLogger(MoliBot.class.getSimpleName());
 
-    public static final String version = Xinbot.class.getPackage().getImplementationVersion();
+    public static final String version = MoliBot.class.getPackage().getImplementationVersion();
     public static final String license = """
             Copyright (C) 2024-2026 huangdihd
             This program is free software: you can redistribute it and/or modify
@@ -48,7 +48,8 @@ public class Xinbot {
             MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
             GNU General Public License for more details.
             You should have received a copy of the GNU General Public License
-            along with this program.  If not, see <https://www.gnu.org/licenses/>.""";
+            along with this program.  If not, see <https://www.gnu.org/licenses/>.
+            """;
 
     public static String configPath;
     public static final String defaultConfigPath = "config.conf";
@@ -75,7 +76,7 @@ public class Xinbot {
 
     // Copy the default config file to the specified path
     private static void copyDefaultConfig(String configPath) {
-        try (InputStream is = Xinbot.class.getClassLoader().getResourceAsStream("config.conf")) {
+        try (InputStream is = MoliBot.class.getClassLoader().getResourceAsStream("config.conf")) {
             if (is == null) {
                 log.error("Default config file not found in resources!");
                 return;

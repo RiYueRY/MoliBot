@@ -15,7 +15,7 @@
  *   along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package xin.bbtt.mcbot.events;
+package xin.bbtt.mcbot.servers._2b2t_xin.events;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -23,7 +23,7 @@ import xin.bbtt.mcbot.event.Event;
 import xin.bbtt.mcbot.event.HandlerList;
 import xin.bbtt.mcbot.event.HasDefaultAction;
 
-public class SendLoginCommandEvent extends Event implements HasDefaultAction {
+public class SendRegisterCommandEvent extends Event implements HasDefaultAction {
     private static final HandlerList HANDLERS = new HandlerList();
     @Getter
     @Setter
@@ -32,7 +32,7 @@ public class SendLoginCommandEvent extends Event implements HasDefaultAction {
 
     private boolean cancelDefault;
 
-    public SendLoginCommandEvent(String command) {
+    public SendRegisterCommandEvent(String command) {
         this.command = command;
     }
 
