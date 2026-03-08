@@ -1,54 +1,54 @@
-# Plugin Development Guide (PDG)
+# 插件开发指南（PDG）
 
-English / [简体中文](PDG_CN.md)  
-This guide will help you develop plugins for Xinbot to extend its functionality. Plugins can add custom packet listeners, event handlers, and commands.
+[English](PDG_EN.md) / 简体中文  
+本指南将帮助开发者为 MoliBot 开发插件，以扩展其功能。插件可以添加自定义的数据包监听器、事件处理器以及命令。
 
-## 1. Add Xinbot Dependency
+# 1. 添加 MoliBot 依赖
 
-Xinbot is available via JitPack. Add the following to your build configuration:
+MoliBot 通过 JitPack 提供。将以下配置加入构建文件。
 
-### Maven
+## Maven
 
-Add JitPack repository to your `pom.xml`:
+在 `pom.xml` 中添加 JitPack 仓库：
 ```xml
 <repositories>
-    <repository>
-        <id>jitpack.io</id>
-        <url>https://jitpack.io</url>
-    </repository>
+  <repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+  </repository>
 </repositories>
 ```
 
-Add Xinbot dependency:
+添加 MoliBot 依赖：
 ```xml
 <dependencies>
-    <dependency>
-        <groupId>com.github.huangdihd</groupId>
-        <artifactId>xinbot</artifactId>
-        <version>VERSION</version> <!-- Replace with latest version -->
-    </dependency>
+  <dependency>
+    <groupId>com.github.RiYueRY</groupId>
+    <artifactId>MoliBot_v2</artifactId>
+    <version>VERSION</version> <!-- 替换为最新版本 -->
+  </dependency>
 </dependencies>
 ```
 
-### Gradle
+## Gradle
 
-Add JitPack repository to your `build.gradle`:
+在 `build.gradle` 中添加 JitPack 仓库：
 ```groovy
 repositories {
     maven { url 'https://jitpack.io' }
 }
 ```
 
-Add Xinbot dependency:
+添加 MoliBot 依赖：
 ```groovy
 dependencies {
-    implementation 'com.github.huangdihd:xinbot:VERSION' // Replace with latest version
+    implementation 'com.github.RiYueRY:MoliBot_v2:VERSION' // 替换为最新版本
 }
 ```
 
-## 2. Basic Plugin Structure
+# 2. 基础插件结构
 
-Create a main plugin class implementing the `Plugin` interface:
+创建一个实现 `Plugin` 接口的主插件类：
 
 ```java
 package com.yourpackage;
@@ -60,41 +60,41 @@ public class MyPlugin implements Plugin {
     @Override
     public String getName() {
         return "MyPlugin";
-        // Return the name of your plugin
+        // 返回插件名称
     }
 
     @Override
     public String getVersion() {
         return "1.0.0";
-        // Return the version of your plugin
+        // 返回插件版本
     }
 
     @Override
     public void onLoad() {
-        // Called when plugin is loaded
+        // 插件被加载时调用
     }
 
     @Override
     public void onUnload() {
-        // Called when plugin is unloaded
+        // 插件被卸载时调用
     }
 
     @Override
     public void onEnable() {
-        // Called when plugin is enabled
-        // Register listeners and commands here
+        // 插件被启用时调用
+        // 在这里注册监听器与命令
     }
 
     @Override
     public void onDisable() {
-        // Called when plugin is disabled
+        // 插件被禁用时调用
     }
 }
 ```
 
-## 3. Registering Packet Listeners
+# 3. 注册数据包监听器（Packet Listener）
 
-Packet listeners handle incoming and outgoing network packets:
+数据包监听器用于处理收发的网络数据包：
 
 ```java
 import org.geysermc.mcprotocollib.network.event.session.SessionAdapter;
@@ -104,25 +104,25 @@ import dev.selume.molibot.Bot;
 public class MyPacketListener extends SessionAdapter {
     @Override
     public void packetReceived(Session session, Packet packet) {
-        // Handle incoming packets
+        // 处理收到的数据包
         System.out.println("Received packet: " + packet.getClass().getSimpleName());
     }
 }
 
-// Register in your plugin's onEnable()
+// 在插件的 onEnable() 中注册
 @Override
 public void onEnable() {
     Bot.Instance.addPacketListener(new MyPacketListener(), this);
 }
 ```
 
-## 4. Registering Event Listeners
+# 4. 注册事件监听器
 
-Event listeners respond to internal bot events. Use actual event classes from the `xin.bbtt.mcbot.events` package.
+事件监听器用于响应内部 Bot 事件。请使用 `dev.selume.molibot.events` 包中的实际事件类。
 
-### 4.1 Create an Event Listener Class
+## 4.1 创建事件监听器类
 
-Implement the `Listener` interface and use the `@EventHandler` annotation for event-handling methods:
+实现 `Listener` 接口，并在事件处理方法上使用 `@EventHandler` 注解：
 
 ```java
 import event.dev.selume.molibot.Listener;
@@ -130,39 +130,39 @@ import event.dev.selume.molibot.EventHandler;
 import event.dev.selume.molibot.EventPriority;
 import events.dev.selume.molibot.SystemChatMessageEvent;
 import events.dev.selume.molibot.LoginSuccessEvent;
-import xin.bbtt.mcbot.events.AnswerQuestionEvent;
+import dev.selume.molibot.events.AnswerQuestionEvent;
 
 public class MyEventListener implements Listener {
 
-    // Handle system chat messages with normal priority
+    // 以 NORMAL 优先级处理系统聊天消息
     @EventHandler(priority = EventPriority.NORMAL)
     public void onSystemChatMessage(SystemChatMessageEvent event) {
         System.out.println("Received system message: " + event.getText());
-        // Access event data via getter methods
+        // 通过 getter 访问事件数据
         boolean isOverlay = event.isOverlay();
     }
 
-    // Handle login success events
+    // 处理登录成功事件
     @EventHandler
     public void onLoginSuccess(LoginSuccessEvent event) {
         System.out.println("Bot has successfully logged in!");
     }
 
-    // Handle question answering events with high priority
+    // 以 HIGH 优先级处理问答事件
     @EventHandler(priority = EventPriority.HIGH)
     public void onAnswerQuestion(AnswerQuestionEvent event) {
         System.out.println("Question received: " + event.getQuestion());
-        // Modify the answer if needed
+        // 如有需要可修改答案
         event.setAnswer("Custom answer for: " + event.getQuestion());
-        // Cancel default action if necessary
+        // 必要时可取消默认行为
         // event.setDefaultActionCancelled(true);
     }
 }
 ```
 
-### 4.2 Register the Listener
+## 4.2 注册事件监听器
 
-Register your event listener in the plugin's `onEnable()` method:
+在插件的 `onEnable()` 方法中注册事件监听器：
 
 ```java
 @Override
@@ -171,27 +171,27 @@ public void onEnable() {
 }
 ```
 
-### 4.3 Event Handling Notes
+## 4.3 事件处理注意事项
 
-- Event methods must:
-    - Be annotated with `@EventHandler`
-    - Have exactly one parameter (a subclass of `Event`)
-    - Be public (implicit in the example due to interface implementation)
+- 事件处理方法必须：
+    - 使用 `@EventHandler` 注解；
+    - 恰好接收一个参数（`Event` 的子类）；
+    - 为 `public`（示例中因接口实现已隐含）。
 
-- Available events include:
-    - `SystemChatMessageEvent`: Triggered when a system chat message is received
-    - `LoginSuccessEvent`: Triggered when the bot successfully logs in
-    - `AnswerQuestionEvent`: Triggered when a question needs to be answered
-    - `ClickJoinItemEvent`, `UseJoinItemEvent`: Related to joining actions
-    - `SendCommandEvent`: Triggered when a command is sent
+- 可用事件示例：
+    - `SystemChatMessageEvent`：收到系统聊天消息时触发
+    - `LoginSuccessEvent`：Bot 成功登录时触发
+    - `AnswerQuestionEvent`：需要回答问题时触发
+    - `ClickJoinItemEvent`、`UseJoinItemEvent`：与加入操作相关
+    - `SendCommandEvent`：发送命令时触发
 
-- Events implementing `HasDefaultAction` can have their default behavior cancelled using `setDefaultActionCancelled(true)`
+- 实现了 `HasDefaultAction` 的事件可通过 `setDefaultActionCancelled(true)` 取消默认行为。
 
-## 5. Creating Commands
+# 5. 创建命令
 
-### 5.1 Basic Command (without tab completion)
+## 5.1 基础命令（无 Tab 补全）
 
-Create a command class:
+创建命令类：
 
 ```java
 import command.dev.selume.molibot.Command;
@@ -219,7 +219,7 @@ public class MyCommand extends Command {
 }
 ```
 
-Create a command executor:
+创建命令执行器：
 
 ```java
 import command.dev.selume.molibot.Command;
@@ -237,7 +237,7 @@ public class MyCommandExecutor implements CommandExecutor {
 }
 ```
 
-Register the command in your plugin's `onEnable()`:
+在 `onEnable()` 中注册命令：
 ```java
 @Override
 public void onEnable() {
@@ -249,9 +249,9 @@ public void onEnable() {
 }
 ```
 
-### 5.2 Command with Tab Completion
+## 5.2 带 Tab 补全的命令
 
-Create a command executor with tab completion by implementing `TabExecutor`:
+实现 `TabExecutor`，为命令提供补全建议：
 
 ```java
 import command.dev.selume.molibot.Command;
@@ -263,12 +263,12 @@ import java.util.Arrays;
 public class MyTabbedCommandExecutor implements TabExecutor {
     @Override
     public void onCommand(Command command, String label, String[] args) {
-// Command logic here
+        // 在这里编写命令逻辑
     }
 
     @Override
     public List<String> onTabComplete(Command command, String label, String[] args) {
-        // Provide tab completion suggestions
+        // 提供 Tab 补全项
         if (args.length == 1) {
             return Arrays.asList("option1", "option2", "option3");
         }
@@ -277,7 +277,7 @@ public class MyTabbedCommandExecutor implements TabExecutor {
 }
 ```
 
-Register it the same way as a basic command:
+注册方式与基础命令相同：
 ```java
 @Override
 public void onEnable() {
@@ -289,26 +289,26 @@ public void onEnable() {
 }
 ```
 
-## 6. Packaging and Deployment
+# 6. 打包与部署
 
-1. Create resource directory structure: Under `src/main/resources`, create `META-INF/services` directory;
-2. In `META-INF/services` directory, create a file named `plugin.dev.selume.molibot.Plugin` (the fully qualified name of the Plugin interface);
-3. In this file, add the fully qualified name of your plugin implementation class (e.g., `com.yourpackage.MyPlugin`);
-4. Package your plugin as a JAR file;
-5. Place the JAR file in the `plugin` directory (configurable in `config.conf`);
-6. Start Xinbot - your plugin will be loaded automatically.
+1. 创建资源目录结构：在 `src/main/resources` 下创建 `META-INF/services` 目录；
+2. 在 `META-INF/services` 目录中创建文件，文件名为 `plugin.dev.selume.molibot.Plugin`（即 Plugin 接口的全限定名）；
+3. 在该文件中添加插件实现类的全限定名（例如 `com.yourpackage.MyPlugin`）；
+4. 将插件打包为 JAR 文件；
+5. 把 JAR 放到 `plugin` 目录（可在 `config.conf` 中配置）；
+6. 启动 MoliBot —— 插件会被自动加载。
 
-### 6.1 META-INF/services Example
+### 6.1 META-INF/services 示例
 
-Assuming your plugin main class is `com.example.MyPlugin`:
-- Create file: `src/main/resources/META-INF/services/plugin.dev.selume.molibot.Plugin`
-- Add this line to the file: `com.example.MyPlugin`
+假设你的插件主类为 `com.example.MyPlugin`，则需要：
+- 创建文件：`src/main/resources/META-INF/services/plugin.dev.selume.molibot.Plugin`
+- 在文件中添加一行：`com.example.MyPlugin`
 
-## 7. Notes
+# 7. 备注
 
-- Refer to the `xin.bbtt.mcbot.events` package for all available event classes
-- Event priority (LOWEST, LOW, NORMAL, HIGH, HIGHEST, MONITOR) determines execution order
-- The plugin directory is specified in `config.conf` under `plugin.directory`
-- When a plugin links to Xinbot (GPL-3.0) and is distributed as a derivative work, the plugin must be released under a GPL-3.0-compatible license. If a plugin communicates with Xinbot as a separate process via a general-purpose protocol, it is typically not subject to this requirement. The project may specify which plugin license types it accepts
+- 可在 `dev.selume.molibot.events` 包中查看所有可用事件类；
+- 事件优先级（`LOWEST, LOW, NORMAL, HIGH, HIGHEST, MONITOR`）决定执行顺序；
+- 插件目录通过 `config.conf` 中的 `plugin.directory` 指定；
+- 当插件与 MoliBot（GPL-3.0）进行链接并作为其派生作品分发时，插件需要在 GPL-3.0 兼容许可下发布。若插件以独立进程方式通过通用协议与 MoliBot 通信，通常不受此限制。项目可自行规定接受的插件许可类型。
 
-For more advanced usage, examine the existing plugin infrastructure in the Xinbot source code.
+如需更深入的高级用法，建议阅读 MoliBot 源码中的现有插件基础设施。

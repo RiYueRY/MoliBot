@@ -32,7 +32,7 @@ public class ServerHandlerFactory {
      */
     public static ServerHandler createServerHandler(String serverHost) {
         if (serverHost == null) {
-            log.warn("Server host is null, using default handler");
+            log.debug("Server host is null, using default handler");
             return new DefaultServerHandler();
         }
         
@@ -40,18 +40,18 @@ public class ServerHandlerFactory {
         
         // 2b2t.xin服务器
         if (hostLower.contains("2b2t.xin")) {
-            log.info("Creating 2B2T server handler");
+            log.debug("Creating 2B2T server handler");
             return new _2B2TServerHandler();
         }
         
         // 3c3u.org服务器
         if (hostLower.contains("3c3u.org")) {
-            log.info("Creating 3C3U server handler");
+            log.debug("Creating 3C3U server handler");
             return new _3C3UServerHandler();
         }
         
         // 默认服务器处理器
-        log.info("Creating default server handler for {}", serverHost);
+        log.debug("Creating default server handler for {}", serverHost);
         return new DefaultServerHandler();
     }
 }

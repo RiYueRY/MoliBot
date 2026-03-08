@@ -27,7 +27,7 @@ public class DefaultServerHandler implements ServerHandler {
     
     @Override
     public void initialize() {
-        log.info("Initializing default server handler");
+        log.debug("Initializing default server handler");
     }
     
     @Override
@@ -42,12 +42,12 @@ public class DefaultServerHandler implements ServerHandler {
     
     @Override
     public void onConnected() {
-        log.info("Connected to default server");
+        log.debug("Connected to default server");
     }
     
     @Override
     public void onDisconnected() {
-        log.info("Disconnected from default server");
+        log.debug("Disconnected from default server");
     }
     
     @Override

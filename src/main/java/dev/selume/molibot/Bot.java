@@ -165,7 +165,15 @@ public class Bot {
         connect();
     }
 
+    private int reconnectAttempts = 0;
+    private static final int MAX_RECONNECT_ATTEMPTS = 5;
+    
     private void connect(){
+        if (reconnectAttempts >= MAX_RECONNECT_ATTEMPTS) {
+            log.error("Max reconnect attempts reached ({}/{}). Stopping reconnection attempts.", reconnectAttempts, MAX_RECONNECT_ATTEMPTS);
+            return;
+        }
+        
         try {
             // 每次连接都创建一个新的Session对象
             session = new TcpClientSession(serverHost, serverPort, protocol, proxyInfo);
@@ -176,25 +184,31 @@ public class Bot {
                 }
             });
             session.addListener(packetListener);
-        session.addListener(disconnectReasonPrinter);
-        session.addListener(serverRecorder);
-        session.addListener(chatMessagePrinter);
-        session.addListener(messageSender);
-        session.addListener(autoLoginListener);
+            session.addListener(disconnectReasonPrinter);
+            session.addListener(serverRecorder);
+            session.addListener(chatMessagePrinter);
+            session.addListener(messageSender);
+            session.addListener(autoLoginListener);
             // 创建服务器处理器
             serverHandler = ServerHandlerFactory.createServerHandler(serverHost);
             serverHandler.initialize();
             serverHandler.setSession(session);
             serverHandler.onConnected();
             pluginManager.enableAll();
-            log.info("Connecting to {}:{}", serverHost, serverPort);
+            
+            if (reconnectAttempts > 0) {
+                log.info("Attempting to connect ({} of {}): {}:{}", reconnectAttempts + 1, MAX_RECONNECT_ATTEMPTS, serverHost, serverPort);
+            } else {
+                log.info("Connecting to {}:{}", serverHost, serverPort);
+            }
+            
             session.connect();
             long start_time = System.currentTimeMillis();
             while (server == null && running){
                 if (System.currentTimeMillis() - start_time > 30000) { // 增加到30秒超时
                     log.warn("Connection timed out after 30 seconds");
                     if (session != null && session.isConnected()) {
-                        log.info("Session is still connected, continuing to wait for server initialization");
+                        log.debug("Session is still connected, continuing to wait for server initialization");
                         // 不立即断开连接，而是继续等待
                         // 但为了防止无限等待，我们仍然需要一个最终的超时
                         if (System.currentTimeMillis() - start_time > 60000) { // 最终60秒超时
@@ -209,21 +223,25 @@ public class Bot {
                         break;
                     }
                 }
-                Thread.sleep(500); // 增加睡眠时间，减少CPU占用
+                Thread.sleep(1000); // 增加睡眠时间，减少CPU占用和日志频率
             }
             if (server != null) {
                 log.info("Connection completed. Server initialized: {}", server);
+                reconnectAttempts = 0; // 重置重连计数器
             } else {
                 log.warn("Connection failed: server not initialized");
                 // 即使server为null，也不要立即断开连接，让服务器处理器继续工作
-                log.info("Continuing with connection even if server not initialized");
+                log.debug("Continuing with connection even if server not initialized");
             }
         } catch (Exception e) {
             log.error("Error during connection: {}", e.getMessage(), e);
             if (running) {
-                // 延迟后尝试重连
+                reconnectAttempts++;
+                // 延迟后尝试重连，随尝试次数增加延迟时间
+                int delay = 3000 + (reconnectAttempts * 2000);
+                log.info("Retrying in {} seconds... ({} of {})\n", delay / 1000, reconnectAttempts, MAX_RECONNECT_ATTEMPTS);
                 try {
-                    Thread.sleep(3000);
+                    Thread.sleep(delay);
                 } catch (InterruptedException ie) {
                     Thread.currentThread().interrupt();
                 }

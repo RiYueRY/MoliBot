@@ -23,7 +23,7 @@
 
     <groupId>dev.selume</groupId>
     <artifactId>molibot</artifactId>
-    <version>1.16.0-RELEASE</version>
+    <version>1.0</version>
     <packaging>jar</packaging>
 
     <repositories>

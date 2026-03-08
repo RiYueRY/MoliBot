@@ -126,36 +126,51 @@ public class _2B2TServerHandler implements ServerHandler {
         log.debug(captchaMessage);
     }
     
+    private boolean isGameRelatedTitle(net.kyori.adventure.text.Component title) {
+        if (!(title instanceof net.kyori.adventure.text.TextComponent textComponent)) return false;
+        String content = textComponent.content();
+        return content.contains("Game") || content.contains("戏") || content.contains("队") || content.contains("入");
+    }
+    
+    private boolean isGameRelatedItem(org.geysermc.mcprotocollib.protocol.data.game.item.ItemStack itemStack) {
+        if (itemStack == null) return false;
+        String itemString = itemStack.toString();
+        return itemString.contains("Game") || itemString.contains("戏") || itemString.contains("队") || itemString.contains("入");
+    }
+    
     private void recordContainer(org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.inventory.ClientboundOpenScreenPacket openScreenPacket) {
-        if (!(openScreenPacket.getTitle() instanceof net.kyori.adventure.text.TextComponent title)) return;
-        if (!title.content().contains("Game") && !title.content().contains("戏") && !title.content().contains("队") && !title.content().contains("入")) return;
-        containerId = openScreenPacket.getContainerId();
-        log.debug("Recorded container id {}", containerId);
+        if (isGameRelatedTitle(openScreenPacket.getTitle())) {
+            containerId = openScreenPacket.getContainerId();
+            log.debug("Recorded container id {}", containerId);
+        }
     }
     
     private void clickButton(org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.inventory.ClientboundContainerSetContentPacket containerSetContentPacket, Session session) {
-        if (!(containerSetContentPacket.getContainerId() == containerId)) return;
+        if (containerSetContentPacket.getContainerId() != containerId) return;
+        
         org.geysermc.mcprotocollib.protocol.data.game.item.ItemStack[] items = containerSetContentPacket.getItems();
         for (int slot = 0; slot < items.length; slot++) {
             org.geysermc.mcprotocollib.protocol.data.game.item.ItemStack itemStack = items[slot];
-            if (itemStack == null) continue;
-            if (!itemStack.toString().contains("Game") && !itemStack.toString().contains("戏") && !itemStack.toString().contains("队") && !itemStack.toString().contains("入")) continue;
-            it.unimi.dsi.fastutil.ints.Int2ObjectMap<org.geysermc.mcprotocollib.protocol.data.game.item.ItemStack> changedSlots = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
-            changedSlots.put(slot, null);
-            ClickJoinItemEvent clickJoinItemEvent = new ClickJoinItemEvent();
-            Bot.Instance.getPluginManager().events().callEvent(clickJoinItemEvent);
-            if (clickJoinItemEvent.isDefaultActionCancelled()) return;
-            session.send(new org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.inventory.ServerboundContainerClickPacket(
-                    containerId,
-                    containerSetContentPacket.getStateId(),
-                    slot,
-                    org.geysermc.mcprotocollib.protocol.data.game.inventory.ContainerActionType.CLICK_ITEM,
-                    org.geysermc.mcprotocollib.protocol.data.game.inventory.ClickItemAction.LEFT_CLICK,
-                    itemStack,
-                    changedSlots
-            ));
-            containerId = -1;
-            return;
+            if (isGameRelatedItem(itemStack)) {
+                it.unimi.dsi.fastutil.ints.Int2ObjectMap<org.geysermc.mcprotocollib.protocol.data.game.item.ItemStack> changedSlots = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
+                changedSlots.put(slot, null);
+                
+                ClickJoinItemEvent clickJoinItemEvent = new ClickJoinItemEvent();
+                Bot.Instance.getPluginManager().events().callEvent(clickJoinItemEvent);
+                if (clickJoinItemEvent.isDefaultActionCancelled()) return;
+                
+                session.send(new org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.inventory.ServerboundContainerClickPacket(
+                        containerId,
+                        containerSetContentPacket.getStateId(),
+                        slot,
+                        org.geysermc.mcprotocollib.protocol.data.game.inventory.ContainerActionType.CLICK_ITEM,
+                        org.geysermc.mcprotocollib.protocol.data.game.inventory.ClickItemAction.LEFT_CLICK,
+                        itemStack,
+                        changedSlots
+                ));
+                containerId = -1;
+                return;
+            }
         }
     }
     
