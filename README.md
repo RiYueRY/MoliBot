@@ -1,4 +1,4 @@
-# XinBot
+# MoliBot v2
 ![logo](logo.jpeg)
 <!-- Badges -->
 <p>
@@ -20,10 +20,10 @@
 
 > 一个轻量级、可扩展的Minecraft机器人客户端，专为2b2t.xin和3c3u.org服务器设计，具有可靠、易读和可定制的特点。
 >
-[English](README.md) / 简体中文
+[English](README_EN.md)
 
 ## 项目简介
-XinBot是一个功能强大的Minecraft机器人客户端，支持多种服务器，包括2b2t.xin和3c3u.org。它具有以下特点：
+MoliBot v2是一个功能强大的Minecraft机器人客户端，支持多种服务器，包括2b2t.xin和3c3u.org。它具有以下特点：
 
 - 清晰的控制台输出，支持颜色代码处理
 - 队列位置检测和显示
@@ -58,7 +58,7 @@ XinBot是一个功能强大的Minecraft机器人客户端，支持多种服务�
 
 ### 1. 下载
 从Releases页面获取最新版本：
-xinbot-[version].jar
+molibot-[version].jar
 
 ### 2. 安装Java
 需要Java 17或更高版本。
@@ -69,7 +69,7 @@ xinbot-[version].jar
 ```hocon
 {
     "account" : {
-        "fullSession" : null,           // 由XinBot自动生成；保持为空
+        "fullSession" : null,           // 由MoliBot自动生成；保持为空
         "name" : "[机器人名称]",          // 机器人用户名
         "onlineMode" : false,           // true = 官方账号登录
         "password" : ""                 // 机器人在服务器中的密码
@@ -99,7 +99,7 @@ xinbot-[version].jar
 
 ```bash
 # 默认配置路径: ./config.conf
-java -jar xinbot-[version].jar [配置文件路径]
+java -jar molibot-[version].jar [配置文件路径]
 ```
 
 ### 5. 官方登录（可选）
@@ -127,29 +127,29 @@ java -jar xinbot-[version].jar [配置文件路径]
 ## 服务器特定配置
 
 ### 3c3u.org服务器
-XinBot会自动处理3c3u.org服务器的特定功能，包括：
+MoliBot v2会自动处理3c3u.org服务器的特定功能，包括：
 - 队列位置检测和显示
 - 自定义资源包忽略
 - 服务器特定的数据包处理
 
 ### 2b2t.xin服务器
-XinBot会自动处理2b2t.xin服务器的特定功能，包括：
+MoliBot v2会自动处理2b2t.xin服务器的特定功能，包括：
 - 自动登录功能
 - 服务器特定的事件处理
 
 ## 常见问题
 
-### XinBot是否需要高级账号？
+### MoliBot v2是否需要高级账号？
 不需要，但您可以启用官方账号登录以获得更好的信任度和兼容性。
 
 ### 我可以编写自己的插件吗？
-是的 - XinBot提供了一个简单的、基于Bukkit风格的事件系统供您构建。有关详细信息，请参阅[插件开发指南](PDG.md)。
+是的 - MoliBot v2提供了一个简单的、基于Bukkit风格的事件系统供您构建。有关详细信息，请参阅[插件开发指南](PDG.md)。
 
 ### 如何管理多个机器人？
-XinBot支持使用[xinManager](https://github.com/huangdihd/xinManager)来管理多个机器人。
+MoliBot v2支持使用机器人管理工具来管理多个机器人。
 
 ### 如何管理移动和地形？
-我们开发了一个名为[MovementSync](https://github.com/huangdihd/movementsync)的插件来管理移动和地形。
+可以使用插件来管理移动和地形。
 
 ### 如何报告问题或请求功能？
 在GitHub Issues上打开一个问题。提供清晰的复现步骤会有所帮助。
@@ -157,9 +157,8 @@ XinBot支持使用[xinManager](https://github.com/huangdihd/xinManager)来管理
 ## 社区和支持
 - Issues： bug报告和功能请求
 - Discussions：分享想法、代码片段或展示您的插件
-- QQ群：XinBot有一个官方插件开发交流群：434173700
 
-如果您喜欢XinBot，一个star对我们来说意义重大！
+如果您喜欢MoliBot v2，一个star对我们来说意义重大！
 
 ## 许可证
 GPL-3.0-or-later — 有关完整文本，请参阅LICENSE。
@@ -167,4 +166,4 @@ GPL-3.0-or-later — 有关完整文本，请参阅LICENSE。
 - 如果您分发修改后的版本，您必须公开源代码并保持相同的许可证。
 - 在再分发中包含版权和许可证声明。
 
-MoliBot_v2 由Selume进行维护
+MoliBot v2 由Selume进行维护
