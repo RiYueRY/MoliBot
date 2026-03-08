@@ -21,7 +21,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>xin.bbtt</groupId>
+    <groupId>dev.selume</groupId>
     <artifactId>molibot</artifactId>
     <version>1.16.0-RELEASE</version>
     <packaging>jar</packaging>
@@ -171,7 +171,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>xin.bbtt.mcbot.MoliBot</mainClass>
+                            <mainClass>dev.selume.molibot.MoliBot</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
@@ -202,7 +202,7 @@
                             </filters>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>xin.bbtt.mcbot.MoliBot</mainClass>
+                                    <mainClass>dev.selume.molibot.MoliBot</mainClass>
                                     <manifestEntries>
                                         <Implementation-Version>${project.version}</Implementation-Version>
                                     </manifestEntries>

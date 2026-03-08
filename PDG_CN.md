@@ -53,16 +53,16 @@ dependencies {
 ```java
 package com.yourpackage;
 
-import xin.bbtt.mcbot.plugin.Plugin;
+import plugin.dev.selume.molibot.Plugin;
 
 public class MyPlugin implements Plugin {
-    
+
     @Override
     public String getName() {
         return "MyPlugin";
         // 返回插件名称
     }
-    
+
     @Override
     public String getVersion() {
         return "1.0.0";
@@ -73,7 +73,7 @@ public class MyPlugin implements Plugin {
     public void onLoad() {
         // 插件被加载时调用
     }
-    
+
     @Override
     public void onUnload() {
         // 插件被卸载时调用
@@ -99,7 +99,7 @@ public class MyPlugin implements Plugin {
 ```java
 import org.geysermc.mcprotocollib.network.event.session.SessionAdapter;
 import org.geysermc.mcprotocollib.network.packet.Packet;
-import xin.bbtt.mcbot.Bot;
+import dev.selume.molibot.Bot;
 
 public class MyPacketListener extends SessionAdapter {
     @Override
@@ -125,11 +125,11 @@ public void onEnable() {
 实现 `Listener` 接口，并在事件处理方法上使用 `@EventHandler` 注解：
 
 ```java
-import xin.bbtt.mcbot.event.Listener;
-import xin.bbtt.mcbot.event.EventHandler;
-import xin.bbtt.mcbot.event.EventPriority;
-import xin.bbtt.mcbot.events.SystemChatMessageEvent;
-import xin.bbtt.mcbot.events.LoginSuccessEvent;
+import event.dev.selume.molibot.Listener;
+import event.dev.selume.molibot.EventHandler;
+import event.dev.selume.molibot.EventPriority;
+import events.dev.selume.molibot.SystemChatMessageEvent;
+import events.dev.selume.molibot.LoginSuccessEvent;
 import xin.bbtt.mcbot.events.AnswerQuestionEvent;
 
 public class MyEventListener implements Listener {
@@ -141,13 +141,13 @@ public class MyEventListener implements Listener {
         // 通过 getter 访问事件数据
         boolean isOverlay = event.isOverlay();
     }
-    
+
     // 处理登录成功事件
     @EventHandler
     public void onLoginSuccess(LoginSuccessEvent event) {
         System.out.println("Bot has successfully logged in!");
     }
-    
+
     // 以 HIGH 优先级处理问答事件
     @EventHandler(priority = EventPriority.HIGH)
     public void onAnswerQuestion(AnswerQuestionEvent event) {
@@ -192,8 +192,9 @@ public void onEnable() {
 ## 5.1 基础命令（无 Tab 补全）
 
 创建命令类：
+
 ```java
-import xin.bbtt.mcbot.command.Command;
+import command.dev.selume.molibot.Command;
 
 public class MyCommand extends Command {
     @Override
@@ -219,9 +220,10 @@ public class MyCommand extends Command {
 ```
 
 创建命令执行器：
+
 ```java
-import xin.bbtt.mcbot.command.Command;
-import xin.bbtt.mcbot.command.CommandExecutor;
+import command.dev.selume.molibot.Command;
+import command.dev.selume.molibot.CommandExecutor;
 
 public class MyCommandExecutor implements CommandExecutor {
     @Override
@@ -252,8 +254,9 @@ public void onEnable() {
 实现 `TabExecutor`，为命令提供补全建议：
 
 ```java
-import xin.bbtt.mcbot.command.Command;
-import xin.bbtt.mcbot.command.TabExecutor;
+import command.dev.selume.molibot.Command;
+import command.dev.selume.molibot.TabExecutor;
+
 import java.util.List;
 import java.util.Arrays;
 
@@ -289,7 +292,7 @@ public void onEnable() {
 # 6. 打包与部署
 
 1. 创建资源目录结构：在 `src/main/resources` 下创建 `META-INF/services` 目录；
-2. 在 `META-INF/services` 目录中创建文件，文件名为 `xin.bbtt.mcbot.plugin.Plugin`（即 Plugin 接口的全限定名）；
+2. 在 `META-INF/services` 目录中创建文件，文件名为 `plugin.dev.selume.molibot.Plugin`（即 Plugin 接口的全限定名）；
 3. 在该文件中添加插件实现类的全限定名（例如 `com.yourpackage.MyPlugin`）；
 4. 将插件打包为 JAR 文件；
 5. 把 JAR 放到 `plugin` 目录（可在 `config.conf` 中配置）；
@@ -298,7 +301,7 @@ public void onEnable() {
 ### 6.1 META-INF/services 示例
 
 假设你的插件主类为 `com.example.MyPlugin`，则需要：
-- 创建文件：`src/main/resources/META-INF/services/xin.bbtt.mcbot.plugin.Plugin`
+- 创建文件：`src/main/resources/META-INF/services/plugin.dev.selume.molibot.Plugin`
 - 在文件中添加一行：`com.example.MyPlugin`
 
 # 7. 备注

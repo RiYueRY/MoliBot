@@ -53,16 +53,16 @@ Create a main plugin class implementing the `Plugin` interface:
 ```java
 package com.yourpackage;
 
-import xin.bbtt.mcbot.plugin.Plugin;
+import plugin.dev.selume.molibot.Plugin;
 
 public class MyPlugin implements Plugin {
-    
+
     @Override
     public String getName() {
         return "MyPlugin";
         // Return the name of your plugin
     }
-    
+
     @Override
     public String getVersion() {
         return "1.0.0";
@@ -73,7 +73,7 @@ public class MyPlugin implements Plugin {
     public void onLoad() {
         // Called when plugin is loaded
     }
-    
+
     @Override
     public void onUnload() {
         // Called when plugin is unloaded
@@ -99,19 +99,19 @@ Packet listeners handle incoming and outgoing network packets:
 ```java
 import org.geysermc.mcprotocollib.network.event.session.SessionAdapter;
 import org.geysermc.mcprotocollib.network.packet.Packet;
-import xin.bbtt.mcbot.Bot;
+import dev.selume.molibot.Bot;
 
 public class MyPacketListener extends SessionAdapter {
     @Override
     public void packetReceived(Session session, Packet packet) {
         // Handle incoming packets
         System.out.println("Received packet: " + packet.getClass().getSimpleName());
-        }
     }
-    
+}
+
 // Register in your plugin's onEnable()
 @Override
-    public void onEnable() {
+public void onEnable() {
     Bot.Instance.addPacketListener(new MyPacketListener(), this);
 }
 ```
@@ -125,11 +125,11 @@ Event listeners respond to internal bot events. Use actual event classes from th
 Implement the `Listener` interface and use the `@EventHandler` annotation for event-handling methods:
 
 ```java
-import xin.bbtt.mcbot.event.Listener;
-import xin.bbtt.mcbot.event.EventHandler;
-import xin.bbtt.mcbot.event.EventPriority;
-import xin.bbtt.mcbot.events.SystemChatMessageEvent;
-import xin.bbtt.mcbot.events.LoginSuccessEvent;
+import event.dev.selume.molibot.Listener;
+import event.dev.selume.molibot.EventHandler;
+import event.dev.selume.molibot.EventPriority;
+import events.dev.selume.molibot.SystemChatMessageEvent;
+import events.dev.selume.molibot.LoginSuccessEvent;
 import xin.bbtt.mcbot.events.AnswerQuestionEvent;
 
 public class MyEventListener implements Listener {
@@ -141,13 +141,13 @@ public class MyEventListener implements Listener {
         // Access event data via getter methods
         boolean isOverlay = event.isOverlay();
     }
-    
+
     // Handle login success events
     @EventHandler
     public void onLoginSuccess(LoginSuccessEvent event) {
         System.out.println("Bot has successfully logged in!");
     }
-    
+
     // Handle question answering events with high priority
     @EventHandler(priority = EventPriority.HIGH)
     public void onAnswerQuestion(AnswerQuestionEvent event) {
@@ -192,14 +192,15 @@ public void onEnable() {
 ### 5.1 Basic Command (without tab completion)
 
 Create a command class:
+
 ```java
-import xin.bbtt.mcbot.command.Command;
+import command.dev.selume.molibot.Command;
 
 public class MyCommand extends Command {
-@Override
-public String getName() {
-return "mycommand";
-}
+    @Override
+    public String getName() {
+        return "mycommand";
+    }
 
     @Override
     public String[] getAliases() {
@@ -219,9 +220,10 @@ return "mycommand";
 ```
 
 Create a command executor:
+
 ```java
-import xin.bbtt.mcbot.command.Command;
-import xin.bbtt.mcbot.command.CommandExecutor;
+import command.dev.selume.molibot.Command;
+import command.dev.selume.molibot.CommandExecutor;
 
 public class MyCommandExecutor implements CommandExecutor {
     @Override
@@ -252,16 +254,17 @@ public void onEnable() {
 Create a command executor with tab completion by implementing `TabExecutor`:
 
 ```java
-import xin.bbtt.mcbot.command.Command;
-import xin.bbtt.mcbot.command.TabExecutor;
+import command.dev.selume.molibot.Command;
+import command.dev.selume.molibot.TabExecutor;
+
 import java.util.List;
 import java.util.Arrays;
 
 public class MyTabbedCommandExecutor implements TabExecutor {
-@Override
-public void onCommand(Command command, String label, String[] args) {
+    @Override
+    public void onCommand(Command command, String label, String[] args) {
 // Command logic here
-}
+    }
 
     @Override
     public List<String> onTabComplete(Command command, String label, String[] args) {
@@ -289,7 +292,7 @@ public void onEnable() {
 ## 6. Packaging and Deployment
 
 1. Create resource directory structure: Under `src/main/resources`, create `META-INF/services` directory;
-2. In `META-INF/services` directory, create a file named `xin.bbtt.mcbot.plugin.Plugin` (the fully qualified name of the Plugin interface);
+2. In `META-INF/services` directory, create a file named `plugin.dev.selume.molibot.Plugin` (the fully qualified name of the Plugin interface);
 3. In this file, add the fully qualified name of your plugin implementation class (e.g., `com.yourpackage.MyPlugin`);
 4. Package your plugin as a JAR file;
 5. Place the JAR file in the `plugin` directory (configurable in `config.conf`);
@@ -298,7 +301,7 @@ public void onEnable() {
 ### 6.1 META-INF/services Example
 
 Assuming your plugin main class is `com.example.MyPlugin`:
-- Create file: `src/main/resources/META-INF/services/xin.bbtt.mcbot.plugin.Plugin`
+- Create file: `src/main/resources/META-INF/services/plugin.dev.selume.molibot.Plugin`
 - Add this line to the file: `com.example.MyPlugin`
 
 ## 7. Notes
